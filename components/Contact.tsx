@@ -1,4 +1,5 @@
 "use client";
+import SceneBoundary from "@/components/SceneBoundary";
 import { SectionWrapper } from "@/hoc/page";
 import { textVariant } from "@/utils/motion";
 import { motion } from "framer-motion";
@@ -132,7 +133,9 @@ const Contact = () => {
         className="h-[350px] md:h-[550px] xl:h-auto xl:flex-1"
         // className="h-full md:h-full xl:h-full xl:flex-1"
       >
-        <HologramCanvas />
+        <SceneBoundary>
+          <HologramCanvas />
+        </SceneBoundary>
       </motion.div>
     </div>
   );

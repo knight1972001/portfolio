@@ -9,7 +9,6 @@ import {
 import { Canvas } from "@react-three/fiber";
 import React, { Suspense, useEffect, useState } from "react";
 import CanvasLoader from "./Loader";
-import useRefs from "react-use-refs";
 
 const BallTech = (props: any) => {
   // console.log(props);
@@ -41,33 +40,17 @@ const BallTech = (props: any) => {
 };
 
 const BallCanvas = ({ data }: any) => {
-  const [
-    ref,
-    view1,
-    view2,
-    view3,
-    view4,
-    view5,
-    view6,
-    view7,
-    view8,
-    view9,
-    view10,
-    view11,
-    view12,
-    view13,
-    view14,
-    view15,
-    view16,
-    view17,
-    view18,
-    view19,
-    view20,
-    view21,
-    view22,
-    view23,
-  ] = useRefs<HTMLDivElement>(null);
-  // console.log(data.length);
+  const ref = React.useRef<HTMLDivElement>(null);
+  const items = React.useMemo(
+    () =>
+      data
+        .filter((item: any) => item?.icon)
+        .map((item: any) => ({
+          icon: item.icon,
+          track: React.createRef<HTMLDivElement>(),
+        })),
+    [data],
+  ) as { icon: string; track: React.RefObject<HTMLDivElement> }[];
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -88,195 +71,26 @@ const BallCanvas = ({ data }: any) => {
 
   return (
     <div ref={ref} className="container">
-      <div ref={view1} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view2} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view3} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view4} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view5} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view6} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view7} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view8} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view9} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view10} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view11} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view12} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view13} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view14} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view15} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view16} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view17} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view18} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view19} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view20} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view21} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view22} className={isMobile ? "view-mobile" : "view"} />
-      <div ref={view23} className={isMobile ? "view-mobile" : "view"} />
-
+      {items.map(({ icon, track }) => (
+        <div
+          key={icon}
+          ref={track}
+          className={isMobile ? "view-mobile" : "view"}
+        />
+      ))}
       <Canvas
         eventSource={ref as React.MutableRefObject<HTMLElement>}
         className="canvas"
       >
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view1 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[0].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view2 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[1].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view3 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[2].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view4 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[3].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view5 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[4].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view6 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[5].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view7 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[6].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view8 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[7].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view9 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[8].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view10 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[9].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view11 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[10].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view12 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[11].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view13 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[12].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view14 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[13].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view15 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[14].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view16 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[15].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view17 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[16].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view18 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[17].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view19 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[18].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view20 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[19].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view21 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[20].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view22 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[21].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
-        <Suspense fallback={<CanvasLoader />}>
-          <View track={view23 as React.MutableRefObject<HTMLElement>}>
-            <PresentationControls>
-              <BallTech imgUrl={`/tech/${data[22].icon}`} />
-            </PresentationControls>
-          </View>
-        </Suspense>
+        {items.map(({ icon, track }) => (
+          <Suspense key={icon} fallback={<CanvasLoader />}>
+            <View track={track as React.MutableRefObject<HTMLElement>}>
+              <PresentationControls>
+                <BallTech imgUrl={"/tech/" + icon} />
+              </PresentationControls>
+            </View>
+          </Suspense>
+        ))}
         <Preload all />
       </Canvas>
     </div>
