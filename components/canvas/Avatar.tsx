@@ -9,12 +9,15 @@ import {
 } from "@react-three/drei";
 import CanvasLoader from "./Loader";
 
+const modelUrl = "/Avatar/Waving-draco.glb";
+useGLTF.preload(modelUrl, "/draco/");
+
 interface AvatarProps {
   isMobile: boolean;
 }
 
 const Avatar: React.FC<AvatarProps> = ({ isMobile }) => {
-  const avatar = useGLTF("./Avatar/Waving-draco.glb");
+  const avatar = useGLTF(modelUrl, "/draco/");
   const { animations } = avatar; // Extract animations from GLTF
   const { actions, names } = useAnimations(animations, avatar.scene); // Use scene for animations
 
@@ -73,8 +76,5 @@ const AvatarCanvas: React.FC = () => {
     </Canvas>
   );
 };
-
-// Preload the GLB file
-useGLTF.preload("/Avatar/Waving-draco.glb");
 
 export default AvatarCanvas;
