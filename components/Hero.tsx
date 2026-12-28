@@ -27,7 +27,7 @@ const Hero = () => {
           <p className="text-[16px] font-medium text-[#ffffff9a] xs:text-[20px] sm:text-[26px] lg:text-[30px] lg:leading-[40px]">
             <Typewriter
               options={{
-                strings: "Software Engineer | Full-Stack Developer ",
+                strings: "Software Engineer | Backend Systems & Application Security ",
                 autoStart: true,
                 cursor: "|",
                 loop: false,

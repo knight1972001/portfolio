@@ -64,11 +64,17 @@ const About = () => {
         variants={fadeIn("", "", 0.1, 1)}
         className="max-w-8xl mt-4 text-[17px] leading-[30px] text-[#d3d3d3]"
       >
-        I'm a skilled software developer with experience in TypeScript and
-        JavaScript, and expertise in frameworks like React, Node.js, and
-        Three.js. I'm a quick learner and collaborate closely with clients to
-        create efficient, scalable, and user-friendly solutions that solve
-        real-world problems. Let's work together to bring your ideas to life!
+        I'm a Software Engineer with experience building and securing enterprise
+        applications across financial services, taxation, and healthcare. My
+        background spans full-stack development, distributed systems, cloud
+        infrastructure, and application security. From developing enterprise
+        APIs and customer-facing applications at Intuit to strengthening the
+        security of financial settlement systems at Morgan Stanley, I focus on
+        building software that is scalable, reliable, and secure by design. I'm
+        particularly interested in the intersection of software engineering,
+        cybersecurity, and artificial intelligence, exploring how AI-assisted
+        development can accelerate innovation while maintaining security,
+        reliability, and engineering quality.
       </motion.div>
 
       {/* <div className="mb-20 mt-20 flex flex-wrap justify-center gap-10">
