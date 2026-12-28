@@ -6,6 +6,8 @@
     "node": ">=22.0.0"
   },
   "scripts": {
+    "predev": "node scripts/copy-draco.cjs",
+    "prebuild": "node scripts/copy-draco.cjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

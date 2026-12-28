@@ -22,11 +22,14 @@ import {
   SMAA,
 } from "@react-three/postprocessing";
 
+const modelUrl = "/loading/scene-draco.gltf";
+useGLTF.preload(modelUrl, "/draco/");
+
 const Loading = ({ isMobile }: any) => {
   // const avatar = useFBX("./hologram_fbx/source/Hologram_01.fbx");
   const group = useRef(null);
   // const avatar = useGLTF("./hologram/scene.gltf");
-  const avatar = useGLTF("/loading/scene-draco.gltf");
+  const avatar = useGLTF(modelUrl, "/draco/");
   const animations = avatar.animations;
   const { actions, names } = useAnimations(animations, group);
   // const texture = useLoader(RGBELoader, "/textures/royal_esplanade_1k.hdr");
@@ -50,8 +53,6 @@ const Loading = ({ isMobile }: any) => {
     </group>
   );
 };
-
-useGLTF.preload("/loading/scene-draco.gltf");
 
 const LoadingCanvas = () => {
   const [isMobile, setIsMobile] = useState(false);

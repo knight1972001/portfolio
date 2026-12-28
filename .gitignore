@@ -38,3 +38,6 @@ next-env.d.ts
 # folder
 .env
 
+
+# Generated from three before dev and build
+/public/draco/

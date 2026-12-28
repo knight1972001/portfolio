@@ -60,7 +60,7 @@ const HomePage = () => {
         </div>
         <About />
         {experienceData.length > 0 && <Experience data={experienceData} />}
-        {techData.length > 0 && <Tech data={techData} />}
+        <Tech data={techData} />
         {projectData.length > 0 && <Project data={projectData} />}
         {ideaData.length > 0 && <Ideas data={ideaData} />}
         <div className="relative z-0">
