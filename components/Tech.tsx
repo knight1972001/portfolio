@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
+import SceneBoundary from "@/components/SceneBoundary";
 import { getAllTech } from "@/actions/actionsDB";
 import { useEffect, useState } from "react";
 import Loading from "./Loading";
@@ -25,7 +26,17 @@ const Tech = ({ data }: any) => {
       </div>
 
       <div className="flex flex-row flex-wrap justify-center gap-10">
-        <BallCanvas data={techData} />
+        <SceneBoundary
+          fallback={
+            <ul className="flex flex-wrap gap-4 text-white">
+              {techData.map((item: any) => (
+                <li key={item.icon}>{item.name || item.icon}</li>
+              ))}
+            </ul>
+          }
+        >
+          <BallCanvas data={techData} />
+        </SceneBoundary>
       </div>
     </div>
   );
